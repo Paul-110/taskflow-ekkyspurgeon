@@ -1,0 +1,22 @@
+# IDEs
+.vscode/
+.idea/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+taskflow-backend/build/
+taskflow-backend/bin/
+taskflow-frontend/dist/
+taskflow-frontend/node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Docker
+.docker/
+pgdata/

@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: taskflow-backend
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/${DB_NAME:taskflow}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:test_postgres_pass}
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+app:
+  jwt:
+    secret: testSuperSecretKeyForSpringSecurityAuthentication1234567890
+    expiry-hours: 24

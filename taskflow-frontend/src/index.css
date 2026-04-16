@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --tf-black: 0 0% 4%;
+    --tf-black-soft: 0 0% 6.7%;
+    --tf-black-lift: 0 0% 10%;
+    --tf-black-border: 0 0% 16.5%;
+    --tf-white: 30 18% 94%;
+    --tf-white-muted: 25 4% 53%;
+    --tf-accent: 38 46% 61%;
+    --tf-accent-soft: 30 32% 18%;
+    --tf-danger: 4 63% 46%;
+    --tf-success: 145 61% 42%;
+
+    --background: var(--tf-black);
+    --foreground: var(--tf-white);
+    --card: var(--tf-black-soft);
+    --card-foreground: var(--tf-white);
+    --popover: var(--tf-black-lift);
+    --popover-foreground: var(--tf-white);
+    --primary: var(--tf-accent);
+    --primary-foreground: var(--tf-black);
+    --secondary: var(--tf-black-lift);
+    --secondary-foreground: var(--tf-white);
+    --muted: var(--tf-black-lift);
+    --muted-foreground: var(--tf-white-muted);
+    --accent: var(--tf-accent-soft);
+    --accent-foreground: var(--tf-accent);
+    --destructive: var(--tf-danger);
+    --destructive-foreground: var(--tf-white);
+    --border: var(--tf-black-border);
+    --input: var(--tf-black-border);
+    --ring: var(--tf-accent);
+    --radius: 0px;
+
+    --sidebar-background: var(--tf-black-soft);
+    --sidebar-foreground: var(--tf-white-muted);
+    --sidebar-primary: var(--tf-accent);
+    --sidebar-primary-foreground: var(--tf-black);
+    --sidebar-accent: var(--tf-black-lift);
+    --sidebar-accent-foreground: var(--tf-white);
+    --sidebar-border: var(--tf-black-border);
+    --sidebar-ring: var(--tf-accent);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  /* Remove default focus ring, replace with gold */
+  *:focus {
+    outline: none;
+  }
+  *:focus-visible {
+    outline: 1px solid hsl(var(--tf-accent));
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+  .font-sans {
+    font-family: 'Inter', sans-serif;
+  }
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .text-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 400;
+    letter-spacing: -2px;
+    line-height: 1.05;
+  }
+  .text-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 400;
+    letter-spacing: -1px;
+    line-height: 1.2;
+  }
+  .text-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .text-body {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .text-tf-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+
+  /* Gold underline animation for links */
+  .gold-underline {
+    @apply relative inline-block;
+  }
+  .gold-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 h-px w-0 transition-all duration-200;
+    background-color: hsl(var(--tf-accent));
+  }
+  .gold-underline:hover::after {
+    @apply w-full;
+  }
+
+  /* Shimmer skeleton */
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--tf-black-lift)) 25%,
+      hsl(var(--tf-black-border)) 50%,
+      hsl(var(--tf-black-lift)) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Pulse loading */
+  @keyframes pulse-brand {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+  .pulse-brand {
+    animation: pulse-brand 1.5s ease-in-out infinite;
+  }
+
+  /* Status change pulse */
+  @keyframes status-pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+  .animate-status-pulse {
+    animation: status-pulse 0.35s ease-in-out;
+  }
+}
